@@ -17,6 +17,13 @@
     overflow-x: clip;
   }
 
+  /* Desktop layout mode on mobile phones: allow horizontal scroll/zoom, never crop */
+  html.desktop-mobile-view,
+  html.desktop-mobile-view body {
+    min-width: 1280px;
+    overflow-x: auto;
+  }
+
   h1,
   h2,
   h3,
