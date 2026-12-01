@@ -58,6 +58,7 @@ export default function Navbar() {
   }, [location.pathname]);
 
   const handleNavClick = (e, link) => {
+    window.dispatchEvent(new CustomEvent('nbt:open-section', { detail: { id: link.id } }));
     const el = document.getElementById(link.id);
     if (el) {
       e.preventDefault();
@@ -111,6 +112,7 @@ export default function Navbar() {
             {/* Logo Link */}
             <Link
               to="/"
+              onClick={(e) => handleNavClick(e, { id: 'home', path: '/' })}
               className="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-brand-royal/50 rounded-lg"
               aria-label="NAVABHARATH TECHNOLOGIES Home"
             >
@@ -180,6 +182,7 @@ export default function Navbar() {
               <MagneticButton strength={0.2} className="hidden md:inline-block">
                 <Link
                   to="/contact"
+                  onClick={(e) => handleNavClick(e, { id: 'contact', path: '/contact' })}
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-brand-navy to-brand-royal text-white hover:brightness-110 shadow-sm hover:shadow-md transition-all active:scale-95 group"
                 >
                   <span>Start Project</span>
@@ -306,6 +309,7 @@ export default function Navbar() {
 
                 <Link
                   to="/contact"
+                  onClick={(e) => handleNavClick(e, { id: 'contact', path: '/contact' })}
                   className="flex items-center justify-center gap-2 w-full py-3 rounded-xl font-bold text-sm uppercase tracking-wider bg-gradient-to-r from-brand-navy to-brand-royal text-white hover:opacity-95 shadow-md transition-all cursor-pointer"
                 >
                   <span>Contact Us</span>

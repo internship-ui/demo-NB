@@ -21,21 +21,10 @@ import SectionHeading from '../components/common/SectionHeading';
 import Modal from '../components/common/Modal';
 import MarqueeBanner from '../components/common/MarqueeBanner';
 import ResourcesBackgroundAnimation from '../components/resources/ResourcesBackgroundAnimation';
+import AnimatedHeaderWords from '../components/common/AnimatedHeaderWords';
 import { resourcesData, resourceCategories } from '../data/resourcesData';
 import { useNotification } from '../context/NotificationContext';
 import { getAssetUrl } from '../utils/assetPath';
-
-
-// =========================================================================
-// KINETIC LETTER ANIMATION COMPONENT FOR HERO TITLE
-// =========================================================================
-function AnimatedHeading({ text, className = '', letterColor = 'text-brand-navy', delayOffset = 0 }) {
-  return (
-    <span className={`inline-block ${className}`}>
-      {text}
-    </span>
-  );
-}
 
 // =========================================================================
 // MAXIMIZED ANIMATED FEATURED SPOTLIGHT CARD
@@ -231,10 +220,20 @@ export default function Resources() {
             <span className="font-heading">Knowledge Hub</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-heading tracking-tight mb-4">
-            <span className="text-brand-navy">Resource</span>
-            <span className="text-brand-royal">s</span>
-          </h1>
+          <AnimatedHeaderWords
+            sectionId="resources"
+            className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-heading tracking-tight mb-4 select-none"
+            lines={[
+              [
+                {
+                  parts: [
+                    { text: 'Resource', className: 'text-brand-navy' },
+                    { text: 's', className: 'text-brand-royal' }
+                  ]
+                }
+              ]
+            ]}
+          />
 
           <p
             className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed mb-10 font-normal"

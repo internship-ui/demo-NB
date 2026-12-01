@@ -24,6 +24,7 @@ import Modal from '../components/common/Modal';
 import MarqueeBanner from '../components/common/MarqueeBanner';
 import CareersBackgroundAnimation from '../components/careers/CareersBackgroundAnimation';
 import MagneticButton from '../components/common/MagneticButton';
+import AnimatedHeaderWords from '../components/common/AnimatedHeaderWords';
 import { 
   whyNavabharathData, 
   perksAndBenefitsData, 
@@ -213,15 +214,11 @@ export default function Careers() {
             [05 // TALENT &amp; CULTURE] · MYSURU 12.2958° N, 76.6394° E
           </div>
 
-          <h1
-            className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-navy font-heading tracking-tight mb-6 uppercase"
-          >
-            Build the{' '}
-            <span className="text-brand-royal">
-              Future
-            </span>{' '}
-            with Us
-          </h1>
+          <AnimatedHeaderWords
+            sectionId="careers"
+            className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-navy font-heading tracking-tight mb-6 uppercase select-none"
+            lines={[['Build', 'the', { text: 'Future', className: 'text-brand-royal' }, 'with', 'Us']]}
+          />
 
           <p
             className="text-base sm:text-lg lg:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed mb-10 font-normal"

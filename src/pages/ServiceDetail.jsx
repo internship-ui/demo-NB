@@ -22,6 +22,7 @@ import {
   Award
 } from 'lucide-react';
 import { servicesData } from '../data/servicesData';
+import AnimatedHeaderWords from '../components/common/AnimatedHeaderWords';
 
 export default function ServiceDetail() {
   const { serviceId } = useParams();
@@ -96,9 +97,11 @@ export default function ServiceDetail() {
                 <span>Enterprise Practice Area</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-navy font-heading tracking-tight leading-[1.1]">
-                {service.title}
-              </h1>
+              <AnimatedHeaderWords
+                align="left"
+                className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-navy font-heading tracking-tight leading-[1.1] select-none"
+                lines={[service.title.split(' ')]}
+              />
 
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
                 {service.fullDesc}

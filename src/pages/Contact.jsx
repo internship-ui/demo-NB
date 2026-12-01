@@ -20,6 +20,7 @@ import {
 import { companyDetails } from '../data/companyData';
 import { useNotification } from '../context/NotificationContext';
 import MagneticButton from '../components/common/MagneticButton';
+import AnimatedHeaderWords from '../components/common/AnimatedHeaderWords';
 
 export default function Contact() {
   const [searchParams] = useSearchParams();
@@ -124,14 +125,19 @@ export default function Contact() {
             <span>Connect With Our Technology Team</span>
           </div>
 
-          <h1
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy font-heading tracking-tight mb-3 uppercase"
-          >
-            Let's Engineer Your{' '}
-            <span className="text-brand-royal">
-              Digital Breakthrough
-            </span>
-          </h1>
+          <AnimatedHeaderWords
+            sectionId="contact"
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy font-heading tracking-tight mb-3 uppercase select-none"
+            lines={[
+              [
+                "Let's",
+                'Engineer',
+                'Your',
+                { text: 'Digital', className: 'text-brand-royal' },
+                { text: 'Breakthrough', className: 'text-brand-royal' }
+              ]
+            ]}
+          />
 
           <p
             className="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed"
@@ -145,15 +151,22 @@ export default function Contact() {
       <section className="px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           {/* LEFT COLUMN: CONTACT INFORMATION CARD */}
-          <div
-            className="lg:col-span-5 p-5 sm:p-6 rounded-2xl bg-white border border-brand-silver/60 hover:border-brand-royal/40 transition-colors shadow-sm flex flex-col justify-between"
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 p-5 sm:p-6 contact-enterprise-card group flex flex-col justify-between"
           >
-            <div>
+            {/* Subtle Radial Ambient Accent on Hover */}
+            <div className="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-brand-royal/5 blur-2xl group-hover:bg-brand-royal/10 transition-colors duration-500 pointer-events-none" />
+
+            <div className="relative z-10">
               {/* Card Header: Corporate Headquarters */}
               <div className="border-b border-brand-silver/40 pb-3 mb-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-lg sm:text-xl font-bold text-brand-navy font-heading flex items-center gap-2">
-                    <Building2 className="w-5 h-5 text-brand-royal" />
+                  <h3 className="text-lg sm:text-xl font-bold text-brand-navy font-heading flex items-center gap-2 group-hover:text-brand-royal transition-colors duration-300">
+                    <Building2 className="w-5 h-5 text-brand-royal transition-transform duration-300 group-hover:scale-110" />
                     <span>Corporate Headquarters</span>
                   </h3>
                   <span className="text-[10px] font-mono text-brand-royal bg-brand-royal/10 px-2.5 py-0.5 rounded-full border border-brand-royal/20">
@@ -166,10 +179,10 @@ export default function Contact() {
               </div>
 
               {/* Contact Details List */}
-              <div className="space-y-3.5 text-slate-700">
+              <div className="space-y-4 text-slate-700">
                 {/* 1. Official Address */}
-                <div className="flex items-start gap-3">
-                  <div className="p-2 rounded-lg bg-brand-light border border-brand-silver/50 text-brand-royal flex-shrink-0 mt-0.5">
+                <div className="contact-info-row flex items-start gap-3">
+                  <div className="contact-icon-box p-2 rounded-lg bg-brand-light border border-brand-silver/50 text-brand-royal flex-shrink-0 mt-0.5">
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div className="flex-1 min-w-0">
@@ -190,8 +203,8 @@ export default function Contact() {
                 </div>
 
                 {/* 2. Email Communications */}
-                <div className="flex items-start gap-3">
-                  <div className="p-2 rounded-lg bg-brand-light border border-brand-silver/50 text-brand-royal flex-shrink-0 mt-0.5">
+                <div className="contact-info-row flex items-start gap-3">
+                  <div className="contact-icon-box p-2 rounded-lg bg-brand-light border border-brand-silver/50 text-brand-royal flex-shrink-0 mt-0.5">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div className="flex-1 min-w-0">
@@ -206,8 +219,8 @@ export default function Contact() {
                 </div>
 
                 {/* 3. Direct Telephone */}
-                <div className="flex items-start gap-3">
-                  <div className="p-2 rounded-lg bg-brand-light border border-brand-silver/50 text-brand-royal flex-shrink-0 mt-0.5">
+                <div className="contact-info-row flex items-start gap-3">
+                  <div className="contact-icon-box p-2 rounded-lg bg-brand-light border border-brand-silver/50 text-brand-royal flex-shrink-0 mt-0.5">
                     <Phone className="w-4 h-4" />
                   </div>
                   <div className="flex-1 min-w-0">
@@ -225,8 +238,8 @@ export default function Contact() {
                 </div>
 
                 {/* 4. Operational Working Hours */}
-                <div className="flex items-start gap-3">
-                  <div className="p-2 rounded-lg bg-brand-light border border-brand-silver/50 text-brand-royal flex-shrink-0 mt-0.5">
+                <div className="contact-info-row flex items-start gap-3">
+                  <div className="contact-icon-box p-2 rounded-lg bg-brand-light border border-brand-silver/50 text-brand-royal flex-shrink-0 mt-0.5">
                     <Clock className="w-4 h-4" />
                   </div>
                   <div className="flex-1 min-w-0">
@@ -240,9 +253,9 @@ export default function Contact() {
             </div>
 
             {/* Bottom Section: Corporate Verification & Compliance + Social Channels */}
-            <div className="mt-4 pt-3 border-t border-brand-silver/40 space-y-3">
+            <div className="mt-4 pt-3 border-t border-brand-silver/40 space-y-3 relative z-10">
               {/* 5. Corporate Verification & Compliance */}
-              <div className="p-3 rounded-xl bg-brand-light border border-brand-silver/50 text-xs text-slate-600 space-y-0.5">
+              <div className="p-3 rounded-xl bg-brand-light border border-brand-silver/50 group-hover:border-brand-royal/25 text-xs text-slate-600 space-y-0.5 transition-colors duration-300">
                 <div className="flex items-center gap-1.5 text-brand-royal font-semibold text-[11px]">
                   <ShieldCheck className="w-3.5 h-3.5" />
                   <span>Corporate Verification &amp; Compliance</span>
@@ -263,7 +276,7 @@ export default function Contact() {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2.5 rounded-lg bg-brand-light border border-brand-silver/50 text-slate-700 hover:text-white hover:bg-brand-royal hover:border-brand-royal transition-all"
+                      className="p-2.5 rounded-lg bg-brand-light border border-brand-silver/50 text-slate-700 hover:text-white hover:bg-brand-royal hover:border-brand-royal hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200"
                       aria-label={social.name}
                     >
                       {social.name.includes('LinkedIn') && <Linkedin className="w-3.5 h-3.5" />}
@@ -275,14 +288,21 @@ export default function Contact() {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* RIGHT COLUMN: CONTACT FORM */}
-          <div
-            className="lg:col-span-7 p-5 sm:p-7 rounded-2xl bg-white border border-brand-silver/60 hover:border-brand-royal/40 transition-colors relative overflow-hidden shadow-md flex flex-col justify-between"
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7 p-5 sm:p-7 contact-enterprise-card group flex flex-col justify-between"
           >
+            {/* Subtle Radial Ambient Accent on Hover */}
+            <div className="absolute -top-28 -right-28 w-56 h-56 rounded-full bg-brand-royal/5 blur-2xl group-hover:bg-brand-royal/10 transition-colors duration-500 pointer-events-none" />
+
             <div className="mb-4 relative z-10">
-              <h3 className="text-xl sm:text-2xl font-bold text-brand-navy font-heading mb-1">
+              <h3 className="text-xl sm:text-2xl font-bold text-brand-navy font-heading mb-1 group-hover:text-brand-royal transition-colors duration-300">
                 Initiate a Technology Consultation
               </h3>
               <p className="text-xs sm:text-sm text-slate-600">
@@ -449,7 +469,7 @@ export default function Contact() {
                 </p>
               </form>
             )}
-          </div>
+          </motion.div>
         </div>
       </section>
     </div>

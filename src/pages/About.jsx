@@ -22,6 +22,7 @@ import AnimatedCounter from '../components/common/AnimatedCounter';
 import AboutBackground from '../components/about/AboutBackground';
 import MarqueeBanner from '../components/common/MarqueeBanner';
 import MagneticButton from '../components/common/MagneticButton';
+import AnimatedHeaderWords from '../components/common/AnimatedHeaderWords';
 import { companyDetails } from '../data/companyData';
 import { getAssetUrl } from '../utils/assetPath';
 
@@ -66,12 +67,12 @@ export default function About() {
               </div>
             </div>
 
-            {/* Heading: About Us - 100% Solid & Visible */}
-            <h1
-              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-navy font-heading tracking-tight mb-4 uppercase"
-            >
-              About <span className="text-brand-royal">Us</span>
-            </h1>
+            {/* Heading: About Us - Animated Header Words */}
+            <AnimatedHeaderWords
+              sectionId="about"
+              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-navy font-heading tracking-tight mb-4 uppercase select-none"
+              lines={[['About', { text: 'Us', className: 'text-brand-royal' }]]}
+            />
 
             {/* Subtitle */}
             <p

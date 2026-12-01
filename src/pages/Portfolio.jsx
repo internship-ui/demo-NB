@@ -128,7 +128,24 @@ function InteractiveProjectCard({
 // =========================================================================
 // KINETIC WORD & LETTER ANIMATED HEADING
 // =========================================================================
-function AnimatedWordsHeading({ text, highlightText, className = "" }) {
+function AnimatedWordsHeading({ text, highlightText, className = "", sectionId = "portfolio" }) {
+  const [replayKey, setReplayKey] = useState(0);
+  const headingRef = useRef(null);
+
+  useEffect(() => {
+    const handleOpenSection = (e) => {
+      if (e.detail?.id !== sectionId) return;
+      const el = headingRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        setReplayKey((prev) => prev + 1);
+      }
+    };
+    window.addEventListener('nbt:open-section', handleOpenSection);
+    return () => window.removeEventListener('nbt:open-section', handleOpenSection);
+  }, [sectionId]);
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -162,14 +179,16 @@ function AnimatedWordsHeading({ text, highlightText, className = "" }) {
 
   return (
     <h1
+      ref={headingRef}
       className={`text-4xl sm:text-5xl lg:text-6xl font-extrabold font-heading tracking-tight mb-6 uppercase select-none ${className}`}
       aria-label={`${text} ${highlightText}`}
     >
       <motion.span
+        key={replayKey}
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: "-40px" }}
+        viewport={{ once: false, amount: 0.15 }}
         className="inline-flex flex-wrap justify-center items-center gap-x-4"
         style={{ perspective: 1000 }}
       >

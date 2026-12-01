@@ -1,18 +1,18 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
-import { 
-  ArrowRight, 
-  CheckCircle2, 
-  ShieldCheck, 
-  Zap, 
-  Users, 
-  Award, 
-  Sparkles, 
-  LifeBuoy, 
-  TrendingUp, 
-  Cpu, 
-  Clock 
+import {
+  ArrowRight,
+  CheckCircle2,
+  ShieldCheck,
+  Zap,
+  Users,
+  Award,
+  Sparkles,
+  LifeBuoy,
+  TrendingUp,
+  Cpu,
+  Clock
 } from 'lucide-react';
 import SectionHeading from '../components/common/SectionHeading';
 import ServiceCard from '../components/common/ServiceCard';
@@ -20,6 +20,7 @@ import Modal from '../components/common/Modal';
 import ServicesDataFlowBackground from '../components/services/ServicesDataFlowBackground';
 import TechnologiesWeUse from '../components/services/TechnologiesWeUse';
 import MarqueeBanner from '../components/common/MarqueeBanner';
+import AnimatedHeaderWords from '../components/common/AnimatedHeaderWords';
 import { servicesData } from '../data/servicesData';
 import { getAssetUrl, handleImageFallback } from '../utils/assetPath';
 
@@ -114,15 +115,15 @@ export default function Services() {
               <span>End-to-End Enterprise Technology Solutions</span>
             </div>
 
-            {/* Title: Our Services - Always 100% Solid & Visible */}
-            <h1
-              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-navy font-heading tracking-tight mb-4 uppercase"
-            >
-              Enterprise Engineering <br className="hidden sm:inline" />
-              <span className="text-brand-royal">
-                Capabilities
-              </span>
-            </h1>
+            {/* Title: Our Services - Animated Header Words */}
+            <AnimatedHeaderWords
+              sectionId="services"
+              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-navy font-heading tracking-tight mb-4 uppercase select-none"
+              lines={[
+                ['Enterprise', 'Engineering'],
+                [{ text: 'Capabilities', className: 'text-brand-royal' }]
+              ]}
+            />
 
             {/* Subtitle */}
             <p
@@ -313,7 +314,7 @@ export default function Services() {
         <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
           <div className="max-w-5xl mx-auto rounded-3xl bg-gradient-to-r from-brand-navy via-[#1B3E73] to-brand-navy border border-brand-steel/40 p-8 sm:p-12 lg:p-16 text-center relative overflow-hidden shadow-2xl text-white">
             <div className="absolute -top-24 -right-24 w-64 h-64 bg-brand-royal/20 rounded-full blur-3xl pointer-events-none" />
-            
+
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-[#C4CCD5] border border-white/20 text-xs font-semibold uppercase tracking-wider mb-6">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Start Your Transformation</span>

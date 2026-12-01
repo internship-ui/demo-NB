@@ -47,6 +47,7 @@ export default function PageJourneyLink() {
   const prevPage = pageFlow[prevIndex];
 
   const handleScrollTo = (page) => {
+    window.dispatchEvent(new CustomEvent('nbt:open-section', { detail: { id: page.id } }));
     const el = document.getElementById(page.id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
