@@ -46,9 +46,9 @@ function FeaturedSpotlightCard({ article, onSelect }) {
         <div className="absolute -top-32 -right-32 w-80 h-80 rounded-full bg-brand-royal/10 blur-3xl group-hover:bg-brand-royal/20 transition-all duration-500 pointer-events-none" />
         <div className="absolute -bottom-32 -left-32 w-80 h-80 rounded-full bg-brand-royal/10 blur-3xl group-hover:bg-brand-royal/20 transition-all duration-500 pointer-events-none" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[480px]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-0 lg:min-h-[480px]">
           {/* Left Side: Maximized Infographic Visual */}
-          <div className="lg:col-span-5 relative bg-gradient-to-br from-[#0B1528] via-[#101F3C] to-[#1E3E70] p-6 sm:p-10 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-brand-steel/30 overflow-hidden">
+          <div className="lg:col-span-5 relative bg-gradient-to-br from-[#0B1528] via-[#101F3C] to-[#1E3E70] p-5 sm:p-10 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-brand-steel/30 overflow-hidden">
             {/* Ambient subtle glow */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-brand-royal/20 rounded-full blur-3xl pointer-events-none group-hover:scale-125 transition-transform duration-700" />
 
@@ -56,13 +56,13 @@ function FeaturedSpotlightCard({ article, onSelect }) {
               <img
                 src={getAssetUrl('/resources/ai-in-boardrooms-infographic.png')}
                 alt={article.title}
-                className="w-full max-w-[420px] max-h-[420px] h-auto object-contain rounded-2xl drop-shadow-md group-hover:scale-105 group-hover:rotate-0.5 transition-transform duration-500 ease-out"
+                className="w-full max-w-[420px] max-h-[340px] sm:max-h-[420px] h-auto object-contain rounded-2xl drop-shadow-md group-hover:scale-105 group-hover:rotate-0.5 transition-transform duration-500 ease-out"
               />
             </div>
           </div>
 
           {/* Right Side: Maximized Article Details & Typography */}
-          <div className="lg:col-span-7 p-8 sm:p-10 lg:p-12 xl:p-14 flex flex-col justify-between relative bg-white">
+          <div className="lg:col-span-7 p-5 sm:p-10 lg:p-12 xl:p-14 flex flex-col justify-between relative bg-white">
             <div>
               {/* Meta Bar */}
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs sm:text-sm mb-4">
@@ -526,7 +526,7 @@ export default function Resources() {
             </div>
 
             {selectedArticle.videoUrl && (
-              <div className="p-4 rounded-xl bg-brand-light border border-brand-silver/50 flex items-center justify-between">
+              <div className="p-4 rounded-xl bg-brand-light border border-brand-silver/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <h4 className="text-brand-navy font-bold text-sm mb-1">Watch Video Presentation</h4>
                   <p className="text-xs text-slate-500">Stream this presentation directly on the official YouTube channel.</p>
@@ -535,7 +535,7 @@ export default function Resources() {
                   href={selectedArticle.videoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2 rounded-xl bg-brand-royal hover:bg-brand-navy text-white font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-colors shadow-sm"
+                  className="px-4 py-2 rounded-xl bg-brand-royal hover:bg-brand-navy text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors shadow-sm shrink-0"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
                   <span>Open YouTube</span>
@@ -544,7 +544,7 @@ export default function Resources() {
             )}
 
             {selectedArticle.toolUrl && (
-              <div className="p-4 rounded-xl bg-brand-light border border-brand-silver/50 flex items-center justify-between">
+              <div className="p-4 rounded-xl bg-brand-light border border-brand-silver/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <h4 className="text-brand-navy font-bold text-sm mb-1">Official Tool &amp; Documentation</h4>
                   <p className="text-xs text-slate-500">Explore documentation, download installation packages, and view guides.</p>
@@ -553,7 +553,7 @@ export default function Resources() {
                   href={selectedArticle.toolUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2 rounded-xl bg-brand-royal hover:bg-brand-navy text-white font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-colors shadow-sm"
+                  className="px-4 py-2 rounded-xl bg-brand-royal hover:bg-brand-navy text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors shadow-sm shrink-0"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>Launch Tool</span>
@@ -581,7 +581,7 @@ export default function Resources() {
               </div>
             )}
 
-            <div className="pt-4 border-t border-brand-silver/40 flex items-center justify-between">
+            <div className="pt-4 border-t border-brand-silver/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex flex-wrap gap-1.5">
                 {selectedArticle.tags?.map((t) => (
                   <span
@@ -594,7 +594,7 @@ export default function Resources() {
               </div>
               <button
                 onClick={() => handleShareArticle(selectedArticle.title)}
-                className="px-4 py-2 rounded-xl bg-brand-royal text-white font-bold text-xs uppercase tracking-wider hover:bg-brand-navy transition-colors shadow-sm"
+                className="px-4 py-2 rounded-xl bg-brand-royal text-white font-bold text-xs uppercase tracking-wider hover:bg-brand-navy transition-colors shadow-sm shrink-0 self-start sm:self-auto"
               >
                 Copy Link
               </button>

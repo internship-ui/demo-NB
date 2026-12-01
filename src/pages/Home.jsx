@@ -44,6 +44,7 @@ export default function Home() {
   const [selectedService, setSelectedService] = useState(null);
   const [startIndex, setStartIndex] = useState(0);
   const [visibleCards, setVisibleCards] = useState(3);
+  const [touchStartX, setTouchStartX] = useState(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -65,6 +66,11 @@ export default function Home() {
 
   const maxIndex = Math.max(0, servicesData.length - visibleCards);
 
+  // Clamp slider index smoothly whenever responsive viewport column count changes
+  useEffect(() => {
+    setStartIndex((prev) => Math.min(prev, maxIndex));
+  }, [maxIndex]);
+
   const handleNextService = () => {
     if (startIndex < maxIndex) {
       setStartIndex((prev) => prev + 1);
@@ -75,6 +81,22 @@ export default function Home() {
     if (startIndex > 0) {
       setStartIndex((prev) => prev - 1);
     }
+  };
+
+  const handleTouchStart = (e) => {
+    if (e.touches && e.touches.length > 0) {
+      setTouchStartX(e.touches[0].clientX);
+    }
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX === null || !e.changedTouches || e.changedTouches.length === 0) return;
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) {
+      if (diff > 0) handleNextService();
+      else handlePrevService();
+    }
+    setTouchStartX(null);
   };
 
   const getServiceIcon = (iconName, className = "w-5 h-5 text-brand-royal") => {
@@ -113,7 +135,7 @@ export default function Home() {
   return (
     <div className="relative pt-20 overflow-hidden bg-[#F8FAFD] text-slate-700">
       {/* ===================== HERO SECTION ===================== */}
-      <section className="relative min-h-[92vh] flex flex-col justify-center py-16 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden bg-transparent">
+      <section className="relative min-h-0 lg:min-h-[90vh] flex flex-col justify-center py-10 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden bg-transparent">
         {/* Subtle geometric digital background */}
         <HomeDigitalGridBackground />
 
@@ -126,11 +148,11 @@ export default function Home() {
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
           >
             {/* Left Column: Bold Headline & Editorial Copy */}
-            <div className="lg:col-span-8 space-y-6">
+            <div className="lg:col-span-8 space-y-5 sm:space-y-6">
               {/* Badge */}
               <div>
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E2E8F0] text-[#315FA5] text-xs font-bold uppercase tracking-widest shadow-2xs">
-                  <Sparkles className="w-3.5 h-3.5 text-[#315FA5]" />
+                <span className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-white border border-[#E2E8F0] text-[#315FA5] text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest shadow-2xs">
+                  <Sparkles className="w-3.5 h-3.5 text-[#315FA5] shrink-0" />
                   <span>Digital Solutions That Drive Results</span>
                 </span>
               </div>
@@ -141,7 +163,7 @@ export default function Home() {
                 align="left"
                 staggerDelay={0.12}
                 initialDelay={0.08}
-                className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter text-[#101F3D] font-heading leading-[1.02] uppercase select-none"
+                className="text-[2.15rem] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-extrabold tracking-tighter text-[#101F3D] font-heading leading-[1.08] uppercase select-none"
                 lines={[
                   ['Smarter', 'Solutions'],
                   [
@@ -162,26 +184,26 @@ export default function Home() {
               </AnimatedHeaderWords>
 
               {/* Lede Paragraph - Always 100% Visible */}
-              <p className="text-base sm:text-lg md:text-xl text-slate-600 max-w-2xl leading-relaxed font-normal">
+              <p className="text-sm sm:text-lg md:text-xl text-slate-600 max-w-2xl leading-relaxed font-normal">
                 Navabharath Technologies is a <strong className="text-[#101F3D] font-semibold">Mysuru-based Software Company</strong> helping businesses adapt, grow, and stay secure in a digital-first world. We design practical IT solutions that simplify operations and support long-term growth. From custom web development and mobile applications to AI-driven automation and strategic digital marketing, we provide end-to-end services tailored to your unique goals.
               </p>
 
               {/* Strong Editorial Call-to-Action Group - Always 100% Visible */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-                <MagneticButton strength={0.15}>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
+                <MagneticButton strength={0.15} className="w-full sm:w-auto">
                   <Link
                     to="/services"
-                    className="px-8 py-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#315FA5] hover:bg-[#254c86] text-white shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2 group active:scale-95"
+                    className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#315FA5] hover:bg-[#254c86] text-white shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2 group active:scale-95"
                   >
                     <span>Explore Practice Areas</span>
                     <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Link>
                 </MagneticButton>
 
-                <MagneticButton strength={0.15}>
+                <MagneticButton strength={0.15} className="w-full sm:w-auto">
                   <Link
                     to="/contact"
-                    className="px-8 py-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-white hover:bg-[#F8FAFD] text-[#101F3D] border border-[#E2E8F0] hover:border-[#315FA5]/50 shadow-sm transition-all flex items-center justify-center gap-2 group active:scale-95"
+                    className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-white hover:bg-[#F8FAFD] text-[#101F3D] border border-[#E2E8F0] hover:border-[#315FA5]/50 shadow-sm transition-all flex items-center justify-center gap-2 group active:scale-95"
                   >
                     <span>Schedule Consultation</span>
                     <ArrowRight className="w-4 h-4 text-[#315FA5] transition-transform group-hover:translate-x-1" />
@@ -190,7 +212,7 @@ export default function Home() {
 
                 <Link
                   to="/portfolio"
-                  className="px-4 py-4 font-semibold text-xs text-slate-600 hover:text-[#315FA5] transition-colors flex items-center justify-center gap-1.5"
+                  className="px-4 py-3 sm:py-4 font-semibold text-xs text-slate-600 hover:text-[#315FA5] transition-colors flex items-center justify-center gap-1.5"
                 >
                   <span>Case Studies</span>
                   <ExternalLink className="w-3.5 h-3.5 text-[#315FA5]" />
@@ -395,7 +417,7 @@ export default function Home() {
       </section>
 
       {/* ===================== SECTION 02: WHAT WE DELIVER (SERVICES) ===================== */}
-      <section className="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 relative bg-[#F8FAFD] border-t border-[#E2E8F0]">
+      <section className="py-14 sm:py-20 lg:py-28 px-4 sm:px-6 lg:px-8 relative bg-[#F8FAFD] border-t border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto">
           <SectionHeading
             number="02 // CORE PRACTICES"
@@ -407,14 +429,14 @@ export default function Home() {
 
           {/* 3-Card Modern Sliding Carousel with Left and Right Navigation Arrows */}
           <div className="relative mt-8 sm:mt-12">
-            <div className="flex items-center gap-3 sm:gap-4 lg:gap-6">
-              {/* Left Arrow Button */}
+            <div className="flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-between gap-3 sm:gap-4 lg:gap-6">
+              {/* Left Arrow Button (below track on mobile, left of track on tablet/desktop) */}
               <button
                 type="button"
                 onClick={handlePrevService}
                 disabled={startIndex === 0}
                 aria-label="Previous services"
-                className={`shrink-0 w-11 h-11 sm:w-13 sm:h-13 rounded-2xl flex items-center justify-center transition-all duration-200 border ${
+                className={`order-2 sm:order-1 shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center transition-all duration-200 border ${
                   startIndex === 0
                     ? 'opacity-30 cursor-not-allowed border-[#E2E8F0] text-slate-300 bg-white/50'
                     : 'bg-white hover:bg-[#315FA5] text-[#101F3D] hover:text-white border-[#E2E8F0] hover:border-[#315FA5] shadow-sm hover:shadow-md hover:scale-105 active:scale-95'
@@ -423,18 +445,22 @@ export default function Home() {
                 <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
               </button>
 
-              {/* 3-Card Viewport Track */}
-              <div className="flex-1 overflow-hidden min-w-0 py-4 -my-1">
+              {/* Card Viewport Track (Full width on mobile, flex-1 on tablet/desktop) */}
+              <div
+                className="order-1 sm:order-2 w-full sm:w-auto sm:flex-1 overflow-hidden min-w-0 py-3 sm:py-4 -my-1 touch-pan-y"
+                onTouchStart={handleTouchStart}
+                onTouchEnd={handleTouchEnd}
+              >
                 <div
-                  className="flex transition-transform duration-500 ease-in-out -mx-2 sm:-mx-3"
+                  className="flex transition-transform duration-500 ease-in-out"
                   style={{ transform: `translateX(-${startIndex * (100 / visibleCards)}%)` }}
                 >
                   {servicesData.map((service, idx) => (
                     <div
                       key={service.id}
-                      className="w-full sm:w-1/2 lg:w-1/3 shrink-0 px-2 sm:px-3"
+                      className="w-full sm:w-1/2 lg:w-1/3 shrink-0 px-1 sm:px-2.5"
                     >
-                      <div className="home-practice-card group h-full p-6 sm:p-7 flex flex-col justify-between cursor-pointer">
+                      <div className="home-practice-card group h-full p-5 sm:p-7 flex flex-col justify-between cursor-pointer">
                         {/* Subtle Background Radial Ambient Glow on Hover */}
                         <div className="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-brand-royal/5 blur-2xl group-hover:bg-brand-royal/10 transition-colors duration-500 pointer-events-none" />
 
@@ -528,13 +554,13 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Right Arrow Button */}
+              {/* Right Arrow Button (next to Prev below track on mobile, right of track on tablet/desktop) */}
               <button
                 type="button"
                 onClick={handleNextService}
                 disabled={startIndex >= maxIndex}
                 aria-label="Next services"
-                className={`shrink-0 w-11 h-11 sm:w-13 sm:h-13 rounded-2xl flex items-center justify-center transition-all duration-200 border ${
+                className={`order-3 shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center transition-all duration-200 border ${
                   startIndex >= maxIndex
                     ? 'opacity-30 cursor-not-allowed border-[#E2E8F0] text-slate-300 bg-white/50'
                     : 'bg-white hover:bg-[#315FA5] text-[#101F3D] hover:text-white border-[#E2E8F0] hover:border-[#315FA5] shadow-sm hover:shadow-md hover:scale-105 active:scale-95'
@@ -580,7 +606,7 @@ export default function Home() {
       </section>
 
       {/* ===================== SECTION 03: STATS DATA WALL ===================== */}
-      <section className="relative py-20 bg-[#F8FAFD] border-y border-[#E2E8F0] text-slate-700 overflow-hidden">
+      <section className="relative py-14 sm:py-20 bg-[#F8FAFD] border-y border-[#E2E8F0] text-slate-700 overflow-hidden">
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
@@ -589,16 +615,16 @@ export default function Home() {
         />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center max-w-2xl mx-auto mb-14">
+          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
             <span className="font-mono text-xs font-bold text-[#315FA5] uppercase tracking-widest block mb-2">
               [03 // PERFORMANCE METRICS]
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#101F3D] font-heading">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#101F3D] font-heading">
               Engineering Velocity In Numbers
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-6 lg:gap-8">
             {companyDetails.stats.map((stat, idx) => (
               <motion.div
                 key={stat.label}
@@ -606,9 +632,9 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="p-6 rounded-2xl bg-white border border-[#E2E8F0] text-center relative overflow-hidden shadow-sm hover:shadow-md hover:border-[#315FA5]/40 transition-all"
+                className="p-4 sm:p-6 rounded-2xl bg-white border border-[#E2E8F0] text-center relative overflow-hidden shadow-sm hover:shadow-md hover:border-[#315FA5]/40 transition-all"
               >
-                <div className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#101F3D] mb-2 font-heading">
+                <div className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#101F3D] mb-1.5 sm:mb-2 font-heading">
                   <AnimatedCounter
                     value={stat.value}
                     suffix={stat.suffix}
@@ -628,34 +654,34 @@ export default function Home() {
       <MarqueeBanner isDark={false} direction="right" speed="slow" />
 
       {/* ===================== SECTION 04: CALL TO ACTION ===================== */}
-      <section className="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 relative bg-[#F8FAFD] border-t border-[#E2E8F0]">
-        <div className="max-w-5xl mx-auto rounded-3xl bg-gradient-to-r from-[#101F3D] via-[#162B54] to-[#101F3D] border border-[#234275] p-8 sm:p-14 lg:p-16 text-center relative overflow-hidden shadow-xl text-white">
+      <section className="py-14 sm:py-20 lg:py-28 px-4 sm:px-6 lg:px-8 relative bg-[#F8FAFD] border-t border-[#E2E8F0]">
+        <div className="max-w-5xl mx-auto rounded-3xl bg-gradient-to-r from-[#101F3D] via-[#162B54] to-[#101F3D] border border-[#234275] p-6 sm:p-12 lg:p-16 text-center relative overflow-hidden shadow-xl text-white">
           <div className="absolute -top-24 -right-24 w-64 h-64 bg-[#315FA5]/15 rounded-full blur-3xl pointer-events-none" />
 
           <div className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#93B4E8] uppercase tracking-widest mb-4">
             <span>[04 // INITIATE DIALOGUE]</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-6 font-heading tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white mb-4 sm:mb-6 font-heading tracking-tight leading-tight">
             Ready to Accelerate Your <span className="text-[#93B4E8]">Digital Transformation?</span>
           </h2>
           <p className="text-sm sm:text-base md:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed mb-8">
             Speak directly with our senior technology architects to discuss your technical challenges, project scope, and receive a transparent roadmap.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <MagneticButton strength={0.2}>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
+            <MagneticButton strength={0.2} className="w-full sm:w-auto">
               <Link
                 to="/contact"
-                className="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-white text-[#101F3D] hover:bg-slate-100 shadow-md hover:shadow-lg transition-all inline-block"
+                className="w-full sm:w-auto px-8 py-3.5 sm:py-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-white text-[#101F3D] hover:bg-slate-100 shadow-md hover:shadow-lg transition-all inline-block"
               >
                 Schedule Consultation
               </Link>
             </MagneticButton>
-            <MagneticButton strength={0.2}>
+            <MagneticButton strength={0.2} className="w-full sm:w-auto">
               <Link
                 to="/services"
-                className="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all inline-block"
+                className="w-full sm:w-auto px-8 py-3.5 sm:py-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all inline-block"
               >
                 Review Service Catalog
               </Link>

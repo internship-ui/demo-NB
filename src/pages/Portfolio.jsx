@@ -180,7 +180,7 @@ function AnimatedWordsHeading({ text, highlightText, className = "", sectionId =
   return (
     <h1
       ref={headingRef}
-      className={`text-4xl sm:text-5xl lg:text-6xl font-extrabold font-heading tracking-tight mb-6 uppercase select-none ${className}`}
+      className={`text-3xl sm:text-5xl lg:text-6xl font-extrabold font-heading tracking-tight mb-5 sm:mb-6 uppercase select-none ${className}`}
       aria-label={`${text} ${highlightText}`}
     >
       <motion.span
@@ -189,7 +189,7 @@ function AnimatedWordsHeading({ text, highlightText, className = "", sectionId =
         initial="hidden"
         whileInView="visible"
         viewport={{ once: false, amount: 0.15 }}
-        className="inline-flex flex-wrap justify-center items-center gap-x-4"
+        className="inline-flex flex-wrap justify-center items-center gap-x-2.5 sm:gap-x-4"
         style={{ perspective: 1000 }}
       >
         {/* Primary Word */}
@@ -286,7 +286,7 @@ export default function Portfolio({ showLoader = false }) {
 
       <div className="relative z-10">
         {/* ===================== HERO / HEADER: CLIENT PORTFOLIO ===================== */}
-        <section className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <section className="relative py-10 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
           <div className="relative max-w-5xl mx-auto text-center">
             {/* Editorial Eyebrow */}
             <div className="font-mono text-xs text-brand-royal font-bold tracking-widest uppercase mb-4">
@@ -295,9 +295,9 @@ export default function Portfolio({ showLoader = false }) {
 
             {/* Badge */}
             <div
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-brand-royal/25 text-brand-royal text-xs sm:text-sm font-bold uppercase tracking-wider mb-6 shadow-2xs"
+              className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full bg-white border border-brand-royal/25 text-brand-royal text-[11px] sm:text-sm font-bold uppercase tracking-wider mb-6 shadow-2xs"
             >
-              <Sparkles className="w-3.5 h-3.5 text-brand-royal" />
+              <Sparkles className="w-3.5 h-3.5 text-brand-royal shrink-0" />
               <span>Proven Client Work &amp; Digital Engineering</span>
             </div>
 
@@ -464,9 +464,9 @@ export default function Portfolio({ showLoader = false }) {
         </section>
 
         {/* ===================== BOTTOM CTA BANNER ===================== */}
-        <section className="mt-20 px-4 sm:px-6 lg:px-8">
+        <section className="mt-14 sm:mt-20 px-4 sm:px-6 lg:px-8">
           <div
-            className="max-w-7xl mx-auto p-8 sm:p-14 lg:p-16 rounded-3xl bg-gradient-to-r from-brand-navy via-[#1B3E73] to-brand-navy border border-brand-steel/40 text-center relative overflow-hidden shadow-2xl text-white"
+            className="max-w-7xl mx-auto p-6 sm:p-12 lg:p-16 rounded-3xl bg-gradient-to-r from-brand-navy via-[#1B3E73] to-brand-navy border border-brand-steel/40 text-center relative overflow-hidden shadow-2xl text-white"
           >
             {/* Ambient Background Glows */}
             <div className="absolute -top-24 -right-24 w-80 h-80 bg-brand-royal/25 rounded-full blur-3xl pointer-events-none" />

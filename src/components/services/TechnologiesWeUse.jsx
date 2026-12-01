@@ -229,14 +229,14 @@ export default function TechnologiesWeUse() {
 
         {/* Technology Cards Grid */}
         <div
-          className="flex flex-wrap justify-center gap-3 sm:gap-3.5 max-w-6xl mx-auto"
+          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5 sm:gap-3.5 max-w-6xl mx-auto"
         >
           {filteredTech.map((tech) => {
             const LogoComponent = tech.icon;
             return (
               <div
                 key={tech.id}
-                className="group relative bg-white border border-brand-silver/60 hover:border-brand-royal/50 rounded-2xl p-3 sm:p-3.5 shadow-sm hover:shadow-md transition-all duration-200 flex items-center gap-2.5 text-left cursor-default overflow-hidden w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.75rem)] md:w-[calc(25%-0.75rem)] lg:w-[calc(16.666%-0.75rem)] min-w-[155px] max-w-[178px]"
+                className="group relative bg-white border border-brand-silver/60 hover:border-brand-royal/50 rounded-2xl p-3 sm:p-3.5 shadow-sm hover:shadow-md transition-all duration-200 flex items-center gap-2.5 text-left cursor-default overflow-hidden w-full"
               >
                 {/* Logo Container */}
                 <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand-light border border-brand-silver/40 flex items-center justify-center p-1.5 flex-shrink-0 group-hover:scale-105 group-hover:border-brand-royal/40 transition-all duration-200">

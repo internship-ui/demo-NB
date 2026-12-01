@@ -8,12 +8,13 @@
     font-family: 'Inter', system-ui, sans-serif;
     background-color: #F7F9FC;
     color: #334155;
+    overflow-x: clip;
   }
 
   body {
     background-color: #F7F9FC;
     color: #334155;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1,
@@ -328,6 +329,13 @@
     transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
 
+  @media (max-width: 639px) {
+    .uiverse-card {
+      width: 256px;
+      height: 350px;
+    }
+  }
+
   .uiverse-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 12px 24px -8px rgba(16, 31, 60, 0.15);
@@ -339,8 +347,8 @@
     inset: 0;
     left: -2px;
     margin: auto;
-    width: 274px;
-    height: 364px;
+    width: calc(100% - 6px);
+    height: calc(100% - 6px);
     border-radius: 14px;
     background: linear-gradient(135deg, #234F91 0%, #52749A 50%, #C4CCD5 100%);
     z-index: -2;

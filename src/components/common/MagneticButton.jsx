@@ -16,6 +16,9 @@ export default function MagneticButton({
 
   const handleMouseMove = (e) => {
     if (!ref.current) return;
+    if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+      return;
+    }
     const { clientX, clientY } = e;
     const { left, top, width, height } = ref.current.getBoundingClientRect();
     const middleX = clientX - (left + width / 2);

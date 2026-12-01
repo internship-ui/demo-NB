@@ -89,7 +89,7 @@ export default function AnimatedHeaderWords({
         {lines.map((line, lineIdx) => (
           <span
             key={lineIdx}
-            className={`overflow-hidden flex flex-wrap ${justifyClass} items-center gap-x-3 sm:gap-x-4 py-0.5`}
+            className={`overflow-hidden flex flex-wrap ${justifyClass} items-center gap-x-2.5 sm:gap-x-4 py-1`}
           >
             {line.map((word, wIdx) => {
               const isObj = typeof word === 'object' && word !== null;

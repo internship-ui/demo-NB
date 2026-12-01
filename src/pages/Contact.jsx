@@ -164,12 +164,12 @@ export default function Contact() {
             <div className="relative z-10">
               {/* Card Header: Corporate Headquarters */}
               <div className="border-b border-brand-silver/40 pb-3 mb-4">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="text-lg sm:text-xl font-bold text-brand-navy font-heading flex items-center gap-2 group-hover:text-brand-royal transition-colors duration-300">
-                    <Building2 className="w-5 h-5 text-brand-royal transition-transform duration-300 group-hover:scale-110" />
+                    <Building2 className="w-5 h-5 text-brand-royal shrink-0 transition-transform duration-300 group-hover:scale-110" />
                     <span>Corporate Headquarters</span>
                   </h3>
-                  <span className="text-[10px] font-mono text-brand-royal bg-brand-royal/10 px-2.5 py-0.5 rounded-full border border-brand-royal/20">
+                  <span className="text-[10px] font-mono text-brand-royal bg-brand-royal/10 px-2.5 py-0.5 rounded-full border border-brand-royal/20 whitespace-nowrap shrink-0">
                     Mysuru, IN
                   </span>
                 </div>

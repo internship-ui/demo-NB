@@ -70,7 +70,7 @@ export default function About() {
             {/* Heading: About Us - Animated Header Words */}
             <AnimatedHeaderWords
               sectionId="about"
-              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-navy font-heading tracking-tight mb-4 uppercase select-none"
+              className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-brand-navy font-heading tracking-tight mb-4 uppercase select-none"
               lines={[['About', { text: 'Us', className: 'text-brand-royal' }]]}
             />
 
@@ -191,13 +191,13 @@ export default function About() {
           </div>
 
           {/* Metrics */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-6">
             {companyDetails.stats.map((stat, idx) => (
               <div
                 key={stat.label}
-                className="p-6 rounded-2xl bg-white border border-brand-silver/60 text-center shadow-sm"
+                className="p-4 sm:p-6 rounded-2xl bg-white border border-brand-silver/60 text-center shadow-sm"
               >
-                <div className="text-3xl sm:text-4xl font-extrabold text-brand-navy font-heading mb-1">
+                <div className="text-2xl sm:text-4xl font-extrabold text-brand-navy font-heading mb-1">
                   <AnimatedCounter
                     value={stat.value}
                     suffix={stat.suffix}

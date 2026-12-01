@@ -49,7 +49,7 @@ export default function ScrollToTop() {
           whileTap={{ scale: 0.9 }}
           onClick={scrollToTop}
           aria-label="Scroll to top"
-          className="fixed bottom-6 left-6 z-40 p-3 rounded-full bg-white border border-brand-silver/70 text-brand-royal hover:bg-brand-royal hover:text-white shadow-lg shadow-brand-navy/10 transition-colors cursor-pointer"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:left-6 sm:right-auto z-40 p-2.5 sm:p-3 rounded-full bg-white border border-brand-silver/70 text-brand-royal hover:bg-brand-royal hover:text-white shadow-lg shadow-brand-navy/10 transition-colors cursor-pointer"
         >
           <ArrowUp className="w-5 h-5" />
         </motion.button>

@@ -204,7 +204,7 @@ export default function Careers() {
   return (
     <div className="pt-24 pb-0 bg-brand-light min-h-screen">
       {/* ===================== HERO: BUILD THE FUTURE WITH US ===================== */}
-      <section className="relative min-h-[75vh] flex items-center justify-center py-20 sm:py-28 px-4 sm:px-6 lg:px-8 overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#F7F9FC] to-[#EDF2F7]">
+      <section className="relative min-h-0 sm:min-h-[65vh] lg:min-h-[75vh] flex items-center justify-center py-12 sm:py-20 lg:py-28 px-4 sm:px-6 lg:px-8 overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#F7F9FC] to-[#EDF2F7]">
         {/* Technology Background Animation */}
         <CareersBackgroundAnimation />
 
@@ -216,7 +216,7 @@ export default function Careers() {
 
           <AnimatedHeaderWords
             sectionId="careers"
-            className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-navy font-heading tracking-tight mb-6 uppercase select-none"
+            className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-brand-navy font-heading tracking-tight mb-5 sm:mb-6 uppercase select-none"
             lines={[['Build', 'the', { text: 'Future', className: 'text-brand-royal' }, 'with', 'Us']]}
           />
 
@@ -695,7 +695,7 @@ export default function Careers() {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-brand-silver/40 flex items-center justify-between">
+            <div className="pt-4 border-t border-brand-silver/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <span className="text-xs text-slate-500">
                 Contact: {companyDetails.careersEmail}
               </span>
@@ -705,7 +705,7 @@ export default function Careers() {
                   setSelectedJob(null);
                   handleOpenApplyModal(title);
                 }}
-                className="px-6 py-2.5 rounded-xl bg-brand-royal text-white font-bold text-xs uppercase tracking-wider hover:bg-brand-navy shadow-md transition-colors cursor-pointer"
+                className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-brand-royal text-white font-bold text-xs uppercase tracking-wider hover:bg-brand-navy shadow-md transition-colors cursor-pointer"
               >
                 Apply for this Position
               </button>
