@@ -152,24 +152,37 @@ export default function Navbar() {
             <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
               {navLinks.map((link) => {
                 const isActive = activeSection === link.id;
+                const isAlwaysHighlighted = link.id === 'contact';
+                const showHighlight = isActive || isAlwaysHighlighted;
+
                 return (
                   <Link
                     key={link.path}
                     to={link.path}
                     onClick={(e) => handleNavClick(e, link)}
-                    className={`relative px-3.5 py-2 text-sm font-medium transition-colors rounded-lg cursor-pointer ${
-                      isActive
+                    className={`relative px-3.5 py-2 text-sm transition-colors rounded-lg cursor-pointer ${
+                      showHighlight
                         ? 'text-brand-royal font-bold'
-                        : 'text-brand-navy hover:text-brand-royal hover:bg-brand-royal/5'
+                        : 'text-brand-navy font-medium hover:text-brand-royal hover:bg-brand-royal/5'
                     }`}
                   >
                     <span className="relative z-10">{link.name}</span>
-                    {isActive && (
-                      <motion.span
-                        layoutId="activeNavIndicator"
-                        className="absolute inset-0 bg-brand-royal/10 rounded-lg border-b-2 border-brand-royal shadow-xs z-0"
-                        transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                    {isAlwaysHighlighted ? (
+                      <span
+                        className={`absolute inset-0 rounded-lg border-b-2 border-brand-royal shadow-xs z-0 transition-colors ${
+                          isActive
+                            ? 'bg-brand-royal/15'
+                            : 'bg-brand-royal/10 hover:bg-brand-royal/15'
+                        }`}
                       />
+                    ) : (
+                      isActive && (
+                        <motion.span
+                          layoutId="activeNavIndicator"
+                          className="absolute inset-0 bg-brand-royal/10 rounded-lg border-b-2 border-brand-royal shadow-xs z-0"
+                          transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                        />
+                      )
                     )}
                   </Link>
                 );
@@ -287,13 +300,14 @@ export default function Navbar() {
                 <div className="space-y-1">
                   {navLinks.map((link, idx) => {
                     const isActive = activeSection === link.id;
+                    const isAlwaysHighlighted = link.id === 'contact';
                     return (
                       <Link
                         key={link.path}
                         to={link.path}
                         onClick={(e) => handleNavClick(e, link)}
                         className={`flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium transition-all cursor-pointer ${
-                          isActive
+                          isActive || isAlwaysHighlighted
                             ? 'bg-brand-royal/10 text-brand-royal border-l-4 border-brand-royal font-bold'
                             : 'text-brand-navy hover:text-brand-royal hover:bg-brand-royal/5'
                         }`}

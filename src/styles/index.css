@@ -56,6 +56,7 @@
 
   /* Respect reduced motion preferences */
   @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
@@ -72,6 +73,7 @@
   0% {
     transform: translateX(0%);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -81,6 +83,7 @@
   0% {
     transform: translateX(-50%);
   }
+
   100% {
     transform: translateX(0%);
   }
@@ -136,6 +139,7 @@
   0% {
     transform: translateX(-50%);
   }
+
   100% {
     transform: translateX(0%);
   }
@@ -159,9 +163,11 @@
   0% {
     background-position: 0% 50%;
   }
+
   50% {
     background-position: 100% 50%;
   }
+
   100% {
     background-position: 0% 50%;
   }
@@ -192,9 +198,12 @@
 /* Alpha Groups India Inspired Card Animation (Colour Coded) */
 /* ========================================================= */
 @keyframes round-float-motion {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0px) rotate(0deg);
   }
+
   50% {
     transform: translateY(-5px) rotate(-1deg);
   }
@@ -204,27 +213,35 @@
   0% {
     transform: scale(1) translateY(0) rotate(0deg);
   }
+
   30% {
     transform: scale(1.06) translateY(-8px) rotate(-1.8deg);
   }
+
   65% {
     transform: scale(1.03) translateY(3px) rotate(1.2deg);
   }
+
   85% {
     transform: scale(1.05) translateY(-2px) rotate(-0.5deg);
   }
+
   100% {
     transform: scale(1.05) translateY(0) rotate(0deg);
   }
 }
 
 @keyframes blob {
-  0%, 100% {
+
+  0%,
+  100% {
     border-radius: 58% 42% 55% 45% / 48% 60% 40% 52%;
   }
+
   33% {
     border-radius: 45% 55% 40% 60% / 55% 45% 58% 42%;
   }
+
   66% {
     border-radius: 52% 48% 60% 40% / 42% 55% 45% 58%;
   }
@@ -818,15 +835,18 @@
   /* Hiring Process Round Cards Glowing Animation              */
   /* ========================================================= */
   @keyframes hiring-pulse-glow {
-    0%, 100% {
+
+    0%,
+    100% {
       box-shadow: 0 0 10px 1px rgba(35, 79, 145, 0.25),
-                  0 4px 12px rgba(16, 31, 60, 0.08);
+        0 4px 12px rgba(16, 31, 60, 0.08);
       border-color: rgba(35, 79, 145, 0.4);
     }
+
     50% {
       box-shadow: 0 0 25px 6px rgba(35, 79, 145, 0.55),
-                  0 0 45px 12px rgba(82, 116, 154, 0.3),
-                  0 6px 18px rgba(16, 31, 60, 0.12);
+        0 0 45px 12px rgba(82, 116, 154, 0.3),
+        0 6px 18px rgba(16, 31, 60, 0.12);
       border-color: #234F91;
     }
   }
@@ -837,10 +857,12 @@
       opacity: 0.85;
       border-color: #234F91;
     }
+
     50% {
       opacity: 0.45;
       border-color: #52749A;
     }
+
     100% {
       transform: scale(1.6);
       opacity: 0;
@@ -850,7 +872,8 @@
 
   .hiring-glow-circle {
     position: relative;
-    width: 3.5rem; /* 56px */
+    width: 3.5rem;
+    /* 56px */
     height: 3.5rem;
     border-radius: 9999px;
     background: #FFFFFF;
@@ -884,8 +907,8 @@
     color: #FFFFFF;
     border-color: #234F91;
     box-shadow: 0 0 28px 8px rgba(35, 79, 145, 0.7),
-                0 0 50px 14px rgba(82, 116, 154, 0.4),
-                0 10px 20px -3px rgba(16, 31, 60, 0.2);
+      0 0 50px 14px rgba(82, 116, 154, 0.4),
+      0 10px 20px -3px rgba(16, 31, 60, 0.2);
     animation: none;
   }
 
@@ -900,8 +923,8 @@
     border: 1px solid rgba(196, 204, 213, 0.65);
     box-shadow: 0 4px 20px -2px rgba(16, 31, 60, 0.05);
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-                border-color 0.35s ease,
-                box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      border-color 0.35s ease,
+      box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     overflow: hidden;
   }
 
@@ -976,68 +999,5 @@
     color: #FFFFFF;
     transform: scale(1.08);
     box-shadow: 0 6px 14px -3px rgba(35, 79, 145, 0.3);
-  }
-
-  /* ========================================================= */
-  /* Permanent Logo-Themed Highlight for Contact Us Heading    */
-  /* ========================================================= */
-  .contact-heading-highlight {
-    display: inline-block;
-    position: relative;
-    max-width: 100%;
-    padding: 0.65rem 1.25rem 0.95rem;
-    margin-bottom: 0.9rem;
-    border-radius: 20px;
-    background: linear-gradient(
-      135deg,
-      rgba(235, 242, 250, 0.95) 0%,
-      rgba(255, 255, 255, 0.98) 50%,
-      rgba(235, 242, 250, 0.95) 100%
-    );
-    border: 1.5px solid rgba(35, 79, 145, 0.32);
-    box-shadow: 0 8px 24px -6px rgba(35, 79, 145, 0.16),
-                inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  @media (min-width: 640px) {
-    .contact-heading-highlight {
-      padding: 0.85rem 2.25rem 1.15rem;
-    }
-  }
-
-  .contact-heading-highlight::after {
-    content: '';
-    position: absolute;
-    left: 12%;
-    right: 12%;
-    bottom: 0;
-    height: 3.5px;
-    border-radius: 9999px;
-    background: linear-gradient(90deg, #101F3C 0%, #234F91 35%, #315FA5 50%, #234F91 65%, #101F3C 100%);
-    opacity: 1;
-    transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1), right 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .contact-heading-highlight:hover {
-    border-color: rgba(35, 79, 145, 0.58);
-    box-shadow: 0 12px 30px -6px rgba(35, 79, 145, 0.24),
-                inset 0 1px 0 rgba(255, 255, 255, 1);
-  }
-
-  .contact-heading-highlight:hover::after {
-    left: 6%;
-    right: 6%;
-  }
-
-  .contact-heading-highlight .contact-accent-word {
-    color: #234F91;
-    background: linear-gradient(180deg, transparent 58%, rgba(35, 79, 145, 0.14) 58%);
-    padding: 0 0.2rem;
-    border-radius: 4px;
-  }
-
-  .contact-heading-highlight .hero-word:hover {
-    color: #234F91 !important;
   }
 }
