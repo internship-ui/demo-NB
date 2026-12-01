@@ -125,19 +125,21 @@ export default function Contact() {
             <span>Connect With Our Technology Team</span>
           </div>
 
-          <AnimatedHeaderWords
-            sectionId="contact"
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy font-heading tracking-tight mb-3 uppercase select-none"
-            lines={[
-              [
-                "Let's",
-                'Engineer',
-                'Your',
-                { text: 'Digital', className: 'text-brand-royal' },
-                { text: 'Breakthrough', className: 'text-brand-royal' }
-              ]
-            ]}
-          />
+          <div className="contact-heading-highlight">
+            <AnimatedHeaderWords
+              sectionId="contact"
+              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy font-heading tracking-tight uppercase select-none"
+              lines={[
+                [
+                  "Let's",
+                  'Engineer',
+                  'Your',
+                  { text: 'Digital', className: 'contact-accent-word' },
+                  { text: 'Breakthrough', className: 'contact-accent-word' }
+                ]
+              ]}
+            />
+          </div>
 
           <p
             className="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed"
