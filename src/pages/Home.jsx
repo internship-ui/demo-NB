@@ -36,6 +36,7 @@ import HomeDigitalGridBackground from '../components/home/HomeDigitalGridBackgro
 import ServiceCard from '../components/common/ServiceCard';
 import MagneticButton from '../components/common/MagneticButton';
 import AnimatedHeaderWords from '../components/common/AnimatedHeaderWords';
+import ScrollReveal from '../components/common/ScrollReveal';
 import { servicesData } from '../data/servicesData';
 import { companyDetails } from '../data/companyData';
 import { getAssetUrl } from '../utils/assetPath';
@@ -221,7 +222,7 @@ export default function Home() {
             </div>
 
             {/* Right Column: Architectural Visual Card & Live Metrics */}
-            <div className="lg:col-span-4 flex flex-col gap-4">
+            <ScrollReveal y={20} delay={0.18} className="lg:col-span-4 flex flex-col gap-4">
               {/* Feature Pill Card with clean, subtle enterprise styling */}
               <div className="p-6 rounded-3xl bg-white border border-[#E2E8F0] shadow-[0_4px_20px_-2px_rgba(16,31,61,0.05)] relative overflow-hidden group">
                 <div className="flex items-center justify-between mb-4">
@@ -294,7 +295,7 @@ export default function Home() {
                   ))}
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
           </motion.div>
 
           {/* Floating Editorial Technology Stack Ticker */}
@@ -331,7 +332,7 @@ export default function Home() {
           {/* Top Row: Asymmetric Split Layout (Vision on Left, Leadership on Right) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
             {/* Left Column: Vision Statement & Action */}
-            <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
+            <ScrollReveal y={24} className="lg:col-span-6 flex flex-col justify-between space-y-6">
               <div className="space-y-6">
                 <div className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#315FA5] tracking-widest uppercase">
                   <span className="w-2 h-2 rounded-full bg-[#315FA5]" />
@@ -358,10 +359,10 @@ export default function Home() {
                   <ArrowRight className="w-4 h-4 text-[#315FA5] group-hover:text-white transition-colors" />
                 </Link>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* Right Column: Leadership Commitment */}
-            <div className="lg:col-span-6 flex flex-col justify-between">
+            <ScrollReveal y={24} delay={0.14} className="lg:col-span-6 flex flex-col justify-between">
               {/* CEO Statement Card */}
               <div className="p-8 sm:p-10 rounded-3xl bg-white border border-[#E2E8F0] shadow-sm relative overflow-hidden h-full flex flex-col justify-between">
                 <div>
@@ -380,7 +381,7 @@ export default function Home() {
                   <span className="font-mono text-xs text-slate-400 font-bold">[2020 — PRESENT]</span>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
           </div>
 
           {/* Bottom Row: All 4 Core Pillars in the EXACT SAME LINE */}
@@ -428,7 +429,7 @@ export default function Home() {
           />
 
           {/* 3-Card Modern Sliding Carousel with Left and Right Navigation Arrows */}
-          <div className="relative mt-8 sm:mt-12">
+          <ScrollReveal y={24} delay={0.08} className="relative mt-8 sm:mt-12">
             <div className="flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-between gap-3 sm:gap-4 lg:gap-6">
               {/* Left Arrow Button (below track on mobile, left of track on tablet/desktop) */}
               <button
@@ -591,9 +592,9 @@ export default function Home() {
                 ))}
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
-          <div className="mt-12 text-center">
+          <ScrollReveal y={16} delay={0.12} className="mt-12 text-center">
             <Link
               to="/services"
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-white hover:bg-[#EFF5FF] text-[#101F3D] border border-[#E2E8F0] hover:border-[#315FA5]/50 shadow-sm transition-all"
@@ -601,7 +602,7 @@ export default function Home() {
               <span>Explore All 7 Specialized Practices</span>
               <ArrowRight className="w-4 h-4 text-[#315FA5]" />
             </Link>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -615,14 +616,14 @@ export default function Home() {
         />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+          <ScrollReveal y={20} className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
             <span className="font-mono text-xs font-bold text-[#315FA5] uppercase tracking-widest block mb-2">
               [03 // PERFORMANCE METRICS]
             </span>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[#101F3D] font-heading">
               Engineering Velocity In Numbers
             </h2>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-6 lg:gap-8">
             {companyDetails.stats.map((stat, idx) => (
@@ -655,7 +656,7 @@ export default function Home() {
 
       {/* ===================== SECTION 04: CALL TO ACTION ===================== */}
       <section className="py-14 sm:py-20 lg:py-28 px-4 sm:px-6 lg:px-8 relative bg-[#F8FAFD] border-t border-[#E2E8F0]">
-        <div className="max-w-5xl mx-auto rounded-3xl bg-gradient-to-r from-[#101F3D] via-[#162B54] to-[#101F3D] border border-[#234275] p-6 sm:p-12 lg:p-16 text-center relative overflow-hidden shadow-xl text-white">
+        <ScrollReveal y={26} className="max-w-5xl mx-auto rounded-3xl bg-gradient-to-r from-[#101F3D] via-[#162B54] to-[#101F3D] border border-[#234275] p-6 sm:p-12 lg:p-16 text-center relative overflow-hidden shadow-xl text-white">
           <div className="absolute -top-24 -right-24 w-64 h-64 bg-[#315FA5]/15 rounded-full blur-3xl pointer-events-none" />
 
           <div className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#93B4E8] uppercase tracking-widest mb-4">
@@ -687,7 +688,7 @@ export default function Home() {
               </Link>
             </MagneticButton>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* Service Details Modal */}

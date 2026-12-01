@@ -21,6 +21,7 @@ import { companyDetails } from '../data/companyData';
 import { useNotification } from '../context/NotificationContext';
 import MagneticButton from '../components/common/MagneticButton';
 import AnimatedHeaderWords from '../components/common/AnimatedHeaderWords';
+import ScrollReveal from '../components/common/ScrollReveal';
 
 export default function Contact() {
   const [searchParams] = useSearchParams();
@@ -139,11 +140,11 @@ export default function Contact() {
             ]}
           />
 
-          <p
+          <ScrollReveal as="p" y={14} delay={0.1}
             className="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed"
           >
             Reach out to schedule a consultation with our senior engineering architects. We respond promptly with actionable insights, feasibility assessments, and transparent project timelines.
-          </p>
+          </ScrollReveal>
         </div>
       </section>
 

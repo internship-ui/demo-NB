@@ -21,6 +21,7 @@ import {
 import PortfolioDataBackground from '../components/portfolio/PortfolioDataBackground';
 import PortfolioLoadingScreen from '../components/portfolio/PortfolioLoadingScreen';
 import MarqueeBanner from '../components/common/MarqueeBanner';
+import ScrollReveal from '../components/common/ScrollReveal';
 import { getAssetUrl, handleImageFallback } from '../utils/assetPath';
 
 // =========================================================================
@@ -341,13 +342,19 @@ export default function Portfolio({ showLoader = false }) {
           <div className="max-w-7xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredClientProjects.map((project, idx) => (
-                <InteractiveProjectCard
+                <ScrollReveal
                   key={project.id}
-                  project={project}
-                  idx={idx}
-                  onSelect={setSelectedProject}
-                  onImageClick={(p) => setLightboxImage({ src: p.bannerImage, title: p.title })}
-                />
+                  y={24}
+                  delay={(idx % 3) * 0.09}
+                  className="h-full"
+                >
+                  <InteractiveProjectCard
+                    project={project}
+                    idx={idx}
+                    onSelect={setSelectedProject}
+                    onImageClick={(p) => setLightboxImage({ src: p.bannerImage, title: p.title })}
+                  />
+                </ScrollReveal>
               ))}
             </div>
           </div>
@@ -359,7 +366,7 @@ export default function Portfolio({ showLoader = false }) {
         <section id="our-projects" className="mt-28 py-16 px-4 sm:px-6 lg:px-8 bg-white border-t border-brand-silver/40 relative">
           <div className="max-w-7xl mx-auto">
             {/* Section Header */}
-            <div className="text-center max-w-3xl mx-auto mb-14">
+            <ScrollReveal y={20} className="text-center max-w-3xl mx-auto mb-14">
               <div
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-royal/10 border border-brand-royal/20 text-brand-royal text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm"
               >
@@ -376,10 +383,10 @@ export default function Portfolio({ showLoader = false }) {
               <p className="text-lg sm:text-xl font-medium text-slate-600">
                 Real solutions delivered for real businesses
               </p>
-            </div>
+            </ScrollReveal>
 
             {/* Platform Showcase: Continuous Left-to-Right Flowing Track */}
-            <div className="relative w-full overflow-hidden py-8 select-none group">
+            <ScrollReveal y={20} delay={0.1} className="relative w-full overflow-hidden py-8 select-none group">
               {/* Left & Right Edge Fade Gradients */}
               <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-r from-white via-white/80 to-transparent z-10 pointer-events-none" />
               <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-l from-white via-white/80 to-transparent z-10 pointer-events-none" />
@@ -459,13 +466,13 @@ export default function Portfolio({ showLoader = false }) {
                   );
                 })}
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </section>
 
         {/* ===================== BOTTOM CTA BANNER ===================== */}
         <section className="mt-14 sm:mt-20 px-4 sm:px-6 lg:px-8">
-          <div
+          <ScrollReveal y={26}
             className="max-w-7xl mx-auto p-6 sm:p-12 lg:p-16 rounded-3xl bg-gradient-to-r from-brand-navy via-[#1B3E73] to-brand-navy border border-brand-steel/40 text-center relative overflow-hidden shadow-2xl text-white"
           >
             {/* Ambient Background Glows */}
@@ -493,7 +500,7 @@ export default function Portfolio({ showLoader = false }) {
                 <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             </div>
-          </div>
+          </ScrollReveal>
         </section>
       </div>
 

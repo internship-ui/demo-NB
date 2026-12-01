@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Sparkles, Layers } from 'lucide-react';
+import ScrollReveal from '../common/ScrollReveal';
 
 // =========================================================================
 // ACCURATE VECTOR LOGOS FOR ENTERPRISE TECH STACK
@@ -184,30 +185,32 @@ export default function TechnologiesWeUse() {
   return (
     <section className="py-20 px-4 sm:px-6 lg:px-8 border-t border-brand-silver/40 relative overflow-hidden bg-gradient-to-b from-brand-light to-white">
       <div className="max-w-7xl mx-auto relative z-10 text-center">
-        {/* Badge */}
-        <div
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-royal/10 border border-brand-royal/25 text-brand-royal text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm"
-        >
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Enterprise Tech Stack</span>
-        </div>
+        <ScrollReveal y={20}>
+          {/* Badge */}
+          <div
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-royal/10 border border-brand-royal/25 text-brand-royal text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Enterprise Tech Stack</span>
+          </div>
 
-        {/* Heading */}
-        <h2
-          className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy font-heading tracking-tight mb-3"
-        >
-          Technologies <span className="text-brand-royal">We Use</span>
-        </h2>
+          {/* Heading */}
+          <h2
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy font-heading tracking-tight mb-3"
+          >
+            Technologies <span className="text-brand-royal">We Use</span>
+          </h2>
 
-        {/* Subtitle */}
-        <p
-          className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto font-normal mb-10"
-        >
-          We leverage modern and powerful stacks to build scalable products.
-        </p>
+          {/* Subtitle */}
+          <p
+            className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto font-normal mb-10"
+          >
+            We leverage modern and powerful stacks to build scalable products.
+          </p>
+        </ScrollReveal>
 
         {/* Category Filter Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
+        <ScrollReveal y={14} delay={0.08} className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
           {categories.map((cat) => {
             const isSelected = selectedCategory === cat;
             return (
@@ -225,17 +228,19 @@ export default function TechnologiesWeUse() {
               </button>
             );
           })}
-        </div>
+        </ScrollReveal>
 
         {/* Technology Cards Grid */}
         <div
           className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5 sm:gap-3.5 max-w-6xl mx-auto"
         >
-          {filteredTech.map((tech) => {
+          {filteredTech.map((tech, idx) => {
             const LogoComponent = tech.icon;
             return (
-              <div
+              <ScrollReveal
                 key={tech.id}
+                y={16}
+                delay={(idx % 6) * 0.04}
                 className="group relative bg-white border border-brand-silver/60 hover:border-brand-royal/50 rounded-2xl p-3 sm:p-3.5 shadow-sm hover:shadow-md transition-all duration-200 flex items-center gap-2.5 text-left cursor-default overflow-hidden w-full"
               >
                 {/* Logo Container */}
@@ -252,7 +257,7 @@ export default function TechnologiesWeUse() {
                     {tech.role}
                   </p>
                 </div>
-              </div>
+              </ScrollReveal>
             );
           })}
         </div>

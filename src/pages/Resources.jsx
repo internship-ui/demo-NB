@@ -22,6 +22,7 @@ import Modal from '../components/common/Modal';
 import MarqueeBanner from '../components/common/MarqueeBanner';
 import ResourcesBackgroundAnimation from '../components/resources/ResourcesBackgroundAnimation';
 import AnimatedHeaderWords from '../components/common/AnimatedHeaderWords';
+import ScrollReveal from '../components/common/ScrollReveal';
 import { resourcesData, resourceCategories } from '../data/resourcesData';
 import { useNotification } from '../context/NotificationContext';
 import { getAssetUrl } from '../utils/assetPath';
@@ -320,40 +321,45 @@ export default function Resources() {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {gridResources.map((item) => {
+              {gridResources.map((item, idx) => {
                 const tickerWords = (item.tags && item.tags.length >= 3)
                   ? [item.tags[0], item.tags[1], item.tags[2]]
                   : [item.badge || 'INSIGHTS', item.category || 'INNOVATION', item.type || 'NAVABHARATH'];
                 const isTapped = tappedCardId === item.id;
 
                 return (
-                  <article
+                  <ScrollReveal
                     key={item.id}
-                    onClick={() => {
-                      setTappedCardId(item.id);
-                      if (item.toolUrl) {
-                        window.open(item.toolUrl, '_blank', 'noopener,noreferrer');
-                      } else {
-                        setSelectedArticle(item);
-                      }
-                    }}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
+                    y={24}
+                    delay={(idx % 3) * 0.09}
+                    className="h-full flex"
+                  >
+                    <article
+                      onClick={() => {
                         setTappedCardId(item.id);
                         if (item.toolUrl) {
                           window.open(item.toolUrl, '_blank', 'noopener,noreferrer');
                         } else {
                           setSelectedArticle(item);
                         }
-                      }
-                    }}
-                    className={`resource-alpha-card group flex flex-col justify-between cursor-pointer select-none bg-white ${
-                      isTapped ? 'is-tapped' : ''
-                    }`}
-                  >
+                      }}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setTappedCardId(item.id);
+                          if (item.toolUrl) {
+                            window.open(item.toolUrl, '_blank', 'noopener,noreferrer');
+                          } else {
+                            setSelectedArticle(item);
+                          }
+                        }
+                      }}
+                      className={`resource-alpha-card group flex flex-col justify-between cursor-pointer select-none bg-white w-full ${
+                        isTapped ? 'is-tapped' : ''
+                      }`}
+                    >
                     {/* Card Thumbnail Image with Round Moving Motion & Organic Blob */}
                     <div className="relative h-48 sm:h-52 overflow-hidden bg-brand-light cursor-pointer">
                       {/* Organic Morphing Circular Blob Accent (Alpha Groups reference) */}
@@ -435,6 +441,7 @@ export default function Resources() {
                       </div>
                     </div>
                   </article>
+                  </ScrollReveal>
                 );
               })}
             </div>
@@ -453,7 +460,7 @@ export default function Resources() {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            <div className="p-6 rounded-2xl bg-brand-light border border-brand-silver/60 flex flex-col justify-between shadow-sm">
+            <ScrollReveal y={22} className="p-6 rounded-2xl bg-brand-light border border-brand-silver/60 flex flex-col justify-between shadow-sm">
               <div>
                 <span className="text-[10px] font-bold text-brand-royal uppercase tracking-wider block mb-1">
                   Architectural Blueprint • 2026 Edition
@@ -473,9 +480,9 @@ export default function Resources() {
                 <Download className="w-4 h-4" />
                 <span>Download Technical PDF (4.2 MB)</span>
               </button>
-            </div>
+            </ScrollReveal>
 
-            <div className="p-6 rounded-2xl bg-brand-light border border-brand-silver/60 flex flex-col justify-between shadow-sm">
+            <ScrollReveal y={22} delay={0.12} className="p-6 rounded-2xl bg-brand-light border border-brand-silver/60 flex flex-col justify-between shadow-sm">
               <div>
                 <span className="text-[10px] font-bold text-brand-royal uppercase tracking-wider block mb-1">
                   Cybersecurity Standard
@@ -495,7 +502,7 @@ export default function Resources() {
                 <Download className="w-4 h-4" />
                 <span>Download Security Playbook (3.8 MB)</span>
               </button>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>

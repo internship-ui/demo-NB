@@ -23,6 +23,7 @@ import AboutBackground from '../components/about/AboutBackground';
 import MarqueeBanner from '../components/common/MarqueeBanner';
 import MagneticButton from '../components/common/MagneticButton';
 import AnimatedHeaderWords from '../components/common/AnimatedHeaderWords';
+import ScrollReveal from '../components/common/ScrollReveal';
 import { companyDetails } from '../data/companyData';
 import { getAssetUrl } from '../utils/assetPath';
 
@@ -75,17 +76,17 @@ export default function About() {
             />
 
             {/* Subtitle */}
-            <p
+            <ScrollReveal as="p" y={14} delay={0.1}
               className="text-base sm:text-lg md:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed font-normal"
             >
               Empowering businesses with scalable, future-ready technology and customer-centric engineering.
-            </p>
+            </ScrollReveal>
           </div>
 
           {/* ===================== CEO & COMPANY OVERVIEW ===================== */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center mb-16">
             {/* Left Column: CEO Photo Card (MAXIMIZED) */}
-            <div className="lg:col-span-6">
+            <ScrollReveal y={24} className="lg:col-span-6">
               <div
                 className="group relative bg-white border border-brand-silver/60 hover:border-brand-royal/40 rounded-3xl shadow-xl transition-all duration-300 overflow-hidden"
               >
@@ -124,10 +125,12 @@ export default function About() {
                   </span>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* Right Column: Information, Vision & Highlights */}
-            <div
+            <ScrollReveal
+              y={24}
+              delay={0.14}
               className="lg:col-span-6 space-y-6"
             >
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-royal/10 border border-brand-royal/25 text-brand-royal text-xs font-semibold uppercase tracking-wider">
@@ -187,14 +190,15 @@ export default function About() {
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
-            </div>
+            </ScrollReveal>
           </div>
 
           {/* Metrics */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-6">
             {companyDetails.stats.map((stat, idx) => (
-              <div
+              <ScrollReveal
                 key={stat.label}
+                delay={idx * 0.08}
                 className="p-4 sm:p-6 rounded-2xl bg-white border border-brand-silver/60 text-center shadow-sm"
               >
                 <div className="text-2xl sm:text-4xl font-extrabold text-brand-navy font-heading mb-1">
@@ -207,7 +211,7 @@ export default function About() {
                 <div className="text-xs text-slate-600 font-medium">
                   {stat.label}
                 </div>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -221,7 +225,7 @@ export default function About() {
         <div className="max-w-7xl mx-auto">
           {/* Mission & Vision Side by Side */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
-            <div
+            <ScrollReveal
               className="p-8 rounded-3xl bg-brand-light border border-brand-silver/70 shadow-sm relative overflow-hidden"
             >
               <div className="font-mono text-xs font-bold text-brand-royal uppercase tracking-widest mb-4">
@@ -236,9 +240,10 @@ export default function About() {
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                 {companyDetails.mission}
               </p>
-            </div>
+            </ScrollReveal>
 
-            <div
+            <ScrollReveal
+              delay={0.12}
               className="p-8 rounded-3xl bg-white border border-brand-silver/70 shadow-sm relative overflow-hidden"
             >
               <div className="font-mono text-xs font-bold text-brand-royal uppercase tracking-widest mb-4">
@@ -253,7 +258,7 @@ export default function About() {
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                 {companyDetails.vision}
               </p>
-            </div>
+            </ScrollReveal>
           </div>
 
           {/* Core Values */}
@@ -267,8 +272,9 @@ export default function About() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {companyDetails.values.map((val, idx) => (
-              <div
+              <ScrollReveal
                 key={val.title}
+                delay={idx * 0.09}
                 className="p-6 rounded-2xl bg-brand-light border border-brand-silver/60 hover:border-brand-royal/40 shadow-sm transition-colors group"
               >
                 <div className="flex items-center justify-between mb-4">
@@ -285,7 +291,7 @@ export default function About() {
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   {val.desc}
                 </p>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>

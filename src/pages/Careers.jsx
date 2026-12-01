@@ -25,6 +25,7 @@ import MarqueeBanner from '../components/common/MarqueeBanner';
 import CareersBackgroundAnimation from '../components/careers/CareersBackgroundAnimation';
 import MagneticButton from '../components/common/MagneticButton';
 import AnimatedHeaderWords from '../components/common/AnimatedHeaderWords';
+import ScrollReveal from '../components/common/ScrollReveal';
 import { 
   whyNavabharathData, 
   perksAndBenefitsData, 
@@ -277,14 +278,14 @@ export default function Careers() {
       {/* ===================== SECTION 1: WHY NAVABHARATH TECHNOLOGIES? ===================== */}
       <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-t border-brand-silver/40 relative">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
+          <ScrollReveal y={20} className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy font-heading tracking-tight">
               Why <span className="text-brand-royal">Navabharath Technologies</span>?
             </h2>
             <p className="text-sm sm:text-base text-slate-600 mt-3 font-normal">
               We're not just building software; we're building careers.
             </p>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
             {whyNavabharathData.map((item, idx) => (
@@ -330,19 +331,21 @@ export default function Careers() {
       {/* ===================== SECTION 2: PERKS & BENEFITS ===================== */}
       <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-brand-light to-white border-t border-brand-silver/40 relative">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
+          <ScrollReveal y={20} className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy font-heading tracking-tight">
               Perks &amp; <span className="text-brand-royal">Benefits</span>
             </h2>
             <p className="text-sm sm:text-base text-slate-600 mt-3 font-normal">
               We take care of our team so they can take care of our customers.
             </p>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
-            {perksAndBenefitsData.map((perk) => (
-              <div
+            {perksAndBenefitsData.map((perk, idx) => (
+              <ScrollReveal
                 key={perk.id}
+                y={22}
+                delay={idx * 0.07}
                 className="relative bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-brand-silver/60 hover:border-brand-royal/50 hover:shadow-md transition-all duration-300 flex flex-col items-center justify-center text-center gap-4 group cursor-pointer overflow-hidden"
               >
                 <div className="relative text-brand-royal group-hover:scale-105 transition-all duration-200">
@@ -355,7 +358,7 @@ export default function Careers() {
                   </h4>
                   <span className="w-0 group-hover:w-8 h-0.5 bg-brand-royal rounded-full transition-all duration-200 mt-2 block" />
                 </div>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -554,11 +557,11 @@ export default function Careers() {
             id="hiring-process"
             className="pt-10 border-t border-brand-silver/40"
           >
-            <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
+            <ScrollReveal y={20} className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy font-heading tracking-tight">
                 Our <span className="text-brand-royal">Hiring Process</span>
               </h2>
-            </div>
+            </ScrollReveal>
 
             <div className="relative max-w-5xl mx-auto">
               {/* Connecting line on desktop passing directly through the center of the circles */}
@@ -570,8 +573,10 @@ export default function Careers() {
                   const delaySec = `${idx * 0.7}s`;
 
                   return (
-                    <div
+                    <ScrollReveal
                       key={step.step}
+                      y={20}
+                      delay={idx * 0.08}
                       onClick={() => setActiveStep(step.step)}
                       onMouseEnter={() => setHoveredStep(step.step)}
                       onMouseLeave={() => setHoveredStep(null)}
@@ -610,7 +615,7 @@ export default function Careers() {
                       <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed max-w-[170px] group-hover:text-slate-700 transition-colors">
                         {step.description}
                       </p>
-                    </div>
+                    </ScrollReveal>
                   );
                 })}
               </div>
@@ -621,7 +626,7 @@ export default function Careers() {
 
       {/* ===================== GENERAL APPLICATION BANNER ===================== */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-brand-light">
-        <div className="max-w-4xl mx-auto p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-brand-navy via-[#1B3E73] to-brand-navy border border-brand-steel/40 text-center text-white shadow-xl">
+        <ScrollReveal y={24} className="max-w-4xl mx-auto p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-brand-navy via-[#1B3E73] to-brand-navy border border-brand-steel/40 text-center text-white shadow-xl">
           <h3 className="text-2xl sm:text-3xl font-bold text-white font-heading mb-2">
             Don't See Your Exact Specialty?
           </h3>
@@ -634,7 +639,7 @@ export default function Careers() {
           >
             Send Spontaneous Application
           </button>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* ===================== JOB SPECS MODAL ===================== */}

@@ -14,6 +14,7 @@ import {
 import { companyDetails } from '../../data/companyData';
 import { getAssetUrl } from '../../utils/assetPath';
 import Modal from './Modal';
+import ScrollReveal from './ScrollReveal';
 
 export default function Footer() {
   const [legalModalOpen, setLegalModalOpen] = useState(false);
@@ -47,7 +48,7 @@ export default function Footer() {
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* 4 Balanced Desktop Columns */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 pb-6">
+          <ScrollReveal y={16} duration={0.5} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 pb-6">
 
             {/* Col 1: Brand, 2-line Description, Compact Verification & Socials */}
             <div className="space-y-2.5">
@@ -254,7 +255,7 @@ export default function Footer() {
               </div>
             </div>
 
-          </div>
+          </ScrollReveal>
 
           {/* Thin Divider & Single Compact Bottom Row */}
           <div className="pt-3 border-t border-[#52749A]/30 flex flex-col md:flex-row items-center justify-between gap-2.5 text-[11px] text-[#C4CCD5]/80">

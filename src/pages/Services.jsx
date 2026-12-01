@@ -21,6 +21,7 @@ import ServicesDataFlowBackground from '../components/services/ServicesDataFlowB
 import TechnologiesWeUse from '../components/services/TechnologiesWeUse';
 import MarqueeBanner from '../components/common/MarqueeBanner';
 import AnimatedHeaderWords from '../components/common/AnimatedHeaderWords';
+import ScrollReveal from '../components/common/ScrollReveal';
 import { servicesData } from '../data/servicesData';
 import { getAssetUrl, handleImageFallback } from '../utils/assetPath';
 
@@ -146,15 +147,21 @@ export default function Services() {
         {/* ===================== RESPONSIVE SERVICE CARDS GRID ===================== */}
         <section className="py-12 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
+            {/* Responsive Service Cards Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {servicesData.map((service, idx) => (
-                <ServiceCard
+                <ScrollReveal
                   key={service.id}
-                  service={service}
-                  idx={idx}
-                  variant="services"
-                  onSelect={(svc) => navigate(`/services/${svc.id}`)}
-                />
+                  delay={(idx % 3) * 0.09}
+                  y={24}
+                >
+                  <ServiceCard
+                    service={service}
+                    idx={idx}
+                    variant="services"
+                    onSelect={(svc) => navigate(`/services/${svc.id}`)}
+                  />
+                </ScrollReveal>
               ))}
             </div>
           </div>
@@ -164,7 +171,7 @@ export default function Services() {
         <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-brand-silver/40 bg-white relative">
           <div className="max-w-7xl mx-auto">
             {/* Section Heading & Subtitle */}
-            <div className="text-center mb-12 sm:mb-16">
+            <ScrollReveal y={20} className="text-center mb-12 sm:mb-16">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-royal/10 border border-brand-royal/25 text-brand-royal text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>STRATEGIC CLIENT SUCCESS</span>
@@ -175,7 +182,7 @@ export default function Services() {
               <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto font-normal">
                 Empowering growth and delivering transformative software solutions for industry leaders across the globe.
               </p>
-            </div>
+            </ScrollReveal>
 
             {/* 3 Client Cards Grid with Modern Updated Animation & CSS Styling */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
@@ -312,7 +319,7 @@ export default function Services() {
 
         {/* ===================== FINAL GET IN TOUCH CTA ===================== */}
         <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white">
-          <div className="max-w-5xl mx-auto rounded-3xl bg-gradient-to-r from-brand-navy via-[#1B3E73] to-brand-navy border border-brand-steel/40 p-6 sm:p-12 lg:p-16 text-center relative overflow-hidden shadow-2xl text-white">
+          <ScrollReveal y={26} className="max-w-5xl mx-auto rounded-3xl bg-gradient-to-r from-brand-navy via-[#1B3E73] to-brand-navy border border-brand-steel/40 p-6 sm:p-12 lg:p-16 text-center relative overflow-hidden shadow-2xl text-white">
             <div className="absolute -top-24 -right-24 w-64 h-64 bg-brand-royal/20 rounded-full blur-3xl pointer-events-none" />
 
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-[#C4CCD5] border border-white/20 text-xs font-semibold uppercase tracking-wider mb-6">
@@ -341,7 +348,7 @@ export default function Services() {
                 View Client Case Studies
               </Link>
             </div>
-          </div>
+          </ScrollReveal>
         </section>
       </div>
 

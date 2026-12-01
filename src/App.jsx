@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 
 // Components
 import Navbar from './components/common/Navbar';
@@ -24,8 +25,9 @@ import { NotificationProvider } from './context/NotificationContext';
 
 export default function App() {
   return (
-    <NotificationProvider>
-      <Router basename={import.meta.env.BASE_URL}>
+    <MotionConfig reducedMotion="user">
+      <NotificationProvider>
+        <Router basename={import.meta.env.BASE_URL}>
         <div className="flex flex-col min-h-screen bg-brand-light text-slate-700 selection:bg-brand-royal/20 selection:text-brand-navy">
           <ScrollToTop />
           <Navbar />
@@ -69,5 +71,6 @@ export default function App() {
         </div>
       </Router>
     </NotificationProvider>
+  </MotionConfig>
   );
 }

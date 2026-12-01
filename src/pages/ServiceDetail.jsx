@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { servicesData } from '../data/servicesData';
 import AnimatedHeaderWords from '../components/common/AnimatedHeaderWords';
+import ScrollReveal from '../components/common/ScrollReveal';
 
 export default function ServiceDetail() {
   const { serviceId } = useParams();
@@ -203,9 +204,9 @@ export default function ServiceDetail() {
         <section className="py-16 px-4 sm:px-6 lg:px-8 bg-[#EBF2FA]/60 border-y border-brand-silver/30">
           <div className="max-w-7xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-5 space-y-4">
+              <ScrollReveal y={20} className="lg:col-span-5 space-y-4">
                 <span className="text-xs font-bold uppercase tracking-widest text-brand-royal block">
-                  ROI & Strategic Advantage
+                  ROI &amp; Strategic Advantage
                 </span>
                 <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy font-heading">
                   Why Invest in Our {service.title}?
@@ -213,12 +214,14 @@ export default function ServiceDetail() {
                 <p className="text-sm text-slate-600 leading-relaxed">
                   We don't just supply code; we build dependable digital engines that generate measurable commercial return and elevate customer satisfaction.
                 </p>
-              </div>
+              </ScrollReveal>
 
               <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {service.benefits.map((benefit, idx) => (
-                  <div
+                  <ScrollReveal
                     key={idx}
+                    y={18}
+                    delay={(idx % 2) * 0.08}
                     className="p-5 rounded-2xl bg-white border border-brand-silver/40 hover:border-brand-royal/40 shadow-xs transition-colors flex items-start gap-3.5"
                   >
                     <div className="p-2 rounded-lg bg-brand-royal/10 text-brand-royal flex-shrink-0 mt-0.5">
@@ -227,7 +230,7 @@ export default function ServiceDetail() {
                     <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
                       {benefit}
                     </p>
-                  </div>
+                  </ScrollReveal>
                 ))}
               </div>
             </div>
@@ -239,19 +242,21 @@ export default function ServiceDetail() {
       {service.process && (
         <section className="py-20 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-14">
+            <ScrollReveal y={20} className="text-center max-w-3xl mx-auto mb-14">
               <span className="text-xs font-bold uppercase tracking-widest text-brand-royal block mb-2">
                 Structured Execution
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy font-heading">
                 Our Four-Stage Implementation Blueprint
               </h2>
-            </div>
+            </ScrollReveal>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {service.process.map((step, idx) => (
-                <div
+                <ScrollReveal
                   key={step.step}
+                  y={22}
+                  delay={idx * 0.09}
                   className="p-6 rounded-2xl bg-white border border-brand-silver/40 relative group hover:border-brand-royal/40 shadow-xs hover:shadow-md transition-all"
                 >
                   <div className="text-3xl font-extrabold text-brand-steel/30 font-heading mb-2 group-hover:text-brand-royal/40 transition-colors">
@@ -263,7 +268,7 @@ export default function ServiceDetail() {
                   <p className="text-xs text-slate-600 leading-relaxed">
                     {step.desc}
                   </p>
-                </div>
+                </ScrollReveal>
               ))}
             </div>
           </div>
